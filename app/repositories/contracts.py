@@ -1,0 +1,19 @@
+from typing import Protocol
+
+from app.models.device import Alert, Device, DeviceStatus
+
+
+class DeviceRepository(Protocol):
+    def add_device(self, device: Device) -> Device: ...
+
+    def get_device(self, device_id: str) -> Device | None: ...
+
+    def list_devices(self) -> list[Device]: ...
+
+    def update_device_status(
+        self, device_id: str, status: DeviceStatus
+    ) -> Device | None: ...
+
+    def add_alert(self, alert: Alert) -> Alert: ...
+
+    def list_alerts(self) -> list[Alert]: ...
