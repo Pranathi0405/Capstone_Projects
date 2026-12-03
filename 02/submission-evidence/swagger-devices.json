@@ -1,0 +1,16 @@
+[
+  {
+    "device_id": "RTR-101",
+    "name": "Branch Router",
+    "device_type": "router",
+    "ip_address": "192.168.10.1",
+    "status": "offline"
+  },
+  {
+    "device_id": "SW-102",
+    "name": "Floor Switch",
+    "device_type": "switch",
+    "ip_address": "192.168.10.2",
+    "status": "online"
+  }
+]
