@@ -1,0 +1,20 @@
+NetPulse browser verification
+
+Chromium opened the isolated, seeded app through its Vite API proxy.
+All device records in this run are synthetic.
+
+Hands-on 9 starts at an empty sign-in form. The browser makes zero protected requests before sign-in. The reveal toggle works. Invalid login returns 401 and clears the password.
+
+Hands-ons 5 and 7 show 18 fixture devices in both the inventory and summary. The analytics panel displays three device-type bars, a populated repeated-alert table, and latest alerts.
+
+Hands-on 6 registers the synthetic router as Admin with HTTP 201. The success notice appears and the inventory and summary update to 19 devices. A duplicate returns HTTP 409 and the form shows an error.
+
+The browser sends search, status and type filters to the API. It displays one combined match, zero for the conflicting type, and the full inventory after Clear Filters. The summary continues to count the full inventory.
+
+The Admin dashboard shows the role badge, Add Device and per-row status controls. PATCH changes the fixture router to offline. Log out clears the dashboard and returns to Sign in.
+
+The Viewer dashboard shows its role badge and read-only inventory, including the persisted offline fixture. A Viewer write returns 403. An anonymous read returns 401. Browser storage is empty. Refresh requires sign-in.
+
+At 390 × 844, the sign-in screen, Admin overview and Add Device form fit the viewport.
+
+No unhandled browser page errors occurred.

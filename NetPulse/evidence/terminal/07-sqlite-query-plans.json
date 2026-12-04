@@ -1,0 +1,72 @@
+{
+  "queries": [
+    {
+      "statement": "SELECT lower(trim(devices.device_type)) AS lower_1, devices.status, count(*) AS count_1 FROM devices GROUP BY lower(trim(devices.device_type)), devices.status ORDER BY lower(trim(devices.device_type)), devices.status",
+      "parameters": [],
+      "plan": [
+        "SCAN devices",
+        "USE TEMP B-TREE FOR GROUP BY"
+      ]
+    },
+    {
+      "statement": "SELECT devices.device_id, devices.name, count(alerts.id) AS alert_count FROM devices LEFT OUTER JOIN alerts ON alerts.device_id = devices.device_id GROUP BY devices.device_id, devices.name ORDER BY devices.device_id",
+      "parameters": [],
+      "plan": [
+        "SCAN devices USING INDEX sqlite_autoindex_devices_1",
+        "SEARCH alerts USING COVERING INDEX ix_alerts_device_id (device_id=?) LEFT-JOIN",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    {
+      "statement": "SELECT devices.device_id, devices.name, count(alerts.id) AS alert_count FROM devices JOIN alerts ON alerts.device_id = devices.device_id GROUP BY devices.device_id, devices.name HAVING count(alerts.id) > ? ORDER BY alert_count DESC, devices.device_id",
+      "parameters": [
+        1
+      ],
+      "plan": [
+        "SCAN devices USING INDEX sqlite_autoindex_devices_1",
+        "SEARCH alerts USING COVERING INDEX ix_alerts_device_id (device_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    {
+      "statement": "SELECT anon_1.id, anon_1.device_id, coalesce(devices.name, anon_1.device_id) AS coalesce_1, anon_1.message, anon_1.created_at FROM (SELECT alerts.id AS id, alerts.device_id AS device_id, alerts.message AS message, alerts.created_at AS created_at FROM alerts ORDER BY alerts.created_at DESC, alerts.id DESC LIMIT ? OFFSET ?) AS anon_1 LEFT OUTER JOIN devices ON devices.device_id = anon_1.device_id ORDER BY anon_1.created_at DESC, anon_1.id DESC",
+      "parameters": [
+        5,
+        0
+      ],
+      "plan": [
+        "CO-ROUTINE anon_1",
+        "SCAN alerts",
+        "USE TEMP B-TREE FOR ORDER BY",
+        "SCAN anon_1",
+        "SEARCH devices USING INDEX sqlite_autoindex_devices_1 (device_id=?) LEFT-JOIN"
+      ]
+    },
+    {
+      "statement": "SELECT devices.device_id, devices.name, devices.device_type, devices.ip_address, devices.status FROM devices WHERE devices.status = ? AND lower(trim(devices.device_type)) = ? AND ((lower(devices.device_id) LIKE '%' || lower(?) || '%' ESCAPE '/') OR (lower(devices.name) LIKE '%' || lower(?) || '%' ESCAPE '/') OR (lower(devices.ip_address) LIKE '%' || lower(?) || '%' ESCAPE '/')) ORDER BY devices.device_id LIMIT ? OFFSET ?",
+      "parameters": [
+        "offline",
+        "router",
+        "branch",
+        "branch",
+        "branch",
+        5,
+        0
+      ],
+      "plan": [
+        "SCAN devices USING INDEX sqlite_autoindex_devices_1"
+      ]
+    },
+    {
+      "statement": "SELECT devices.device_id, devices.name, devices.device_type, devices.ip_address, devices.status FROM devices WHERE (lower(devices.device_id) LIKE '%' || lower(?) || '%' ESCAPE '/') OR (lower(devices.name) LIKE '%' || lower(?) || '%' ESCAPE '/') OR (lower(devices.ip_address) LIKE '%' || lower(?) || '%' ESCAPE '/') ORDER BY devices.device_id",
+      "parameters": [
+        "no-match-173",
+        "no-match-173",
+        "no-match-173"
+      ],
+      "plan": [
+        "SCAN devices USING INDEX sqlite_autoindex_devices_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "combined_filter": {
+    "status": 200,
+    "headers": {
+      "X-Request-ID": "04baece71301463397d6ce1837886d09",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": [
+      {
+        "device_id": "DEMO-RTR-01",
+        "name": "Cisco-Core-Router-01",
+        "device_type": "router",
+        "ip_address": "192.168.60.11",
+        "status": "online"
+      }
+    ]
+  },
+  "page": {
+    "status": 200,
+    "headers": {
+      "X-Request-ID": "592ba138ea8a408eb41c0a1e18ffe49f",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": [
+      {
+        "device_id": "DEMO-SRV-01",
+        "name": "App-Server-01",
+        "device_type": "server",
+        "ip_address": "172.16.60.31",
+        "status": "online"
+      },
+      {
+        "device_id": "DEMO-SRV-02",
+        "name": "Database-Server-02",
+        "device_type": "server",
+        "ip_address": "172.16.60.32",
+        "status": "online"
+      },
+      {
+        "device_id": "DEMO-SRV-03",
+        "name": "Backup-Server-03",
+        "device_type": "server",
+        "ip_address": "172.16.60.33",
+        "status": "offline"
+      },
+      {
+        "device_id": "DEMO-SRV-04",
+        "name": "File-Server-04",
+        "device_type": "server",
+        "ip_address": "172.16.60.34",
+        "status": "online"
+      },
+      {
+        "device_id": "DEMO-SRV-05",
+        "name": "Monitoring-Server-05",
+        "device_type": "server",
+        "ip_address": "172.16.60.35",
+        "status": "online"
+      }
+    ]
+  },
+  "invalid_page_size": {
+    "status": 422,
+    "headers": {
+      "X-Request-ID": "88ac86ef714040b6ab3043c450179935",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "detail": [
+        {
+          "type": "less_than_equal",
+          "loc": [
+            "query",
+            "limit"
+          ],
+          "msg": "Input should be less than or equal to 100"
+        }
+      ]
+    }
+  }
+}

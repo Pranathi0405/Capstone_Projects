@@ -1,0 +1,176 @@
+{
+  "status": 200,
+  "headers": {
+    "X-Request-ID": "451b2e19712148e49457540c8a5b375b",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  },
+  "body": {
+    "total_devices": 17,
+    "online_count": 12,
+    "offline_count": 5,
+    "counts_by_type": [
+      {
+        "device_type": "router",
+        "total_devices": 6,
+        "online_count": 3,
+        "offline_count": 3
+      },
+      {
+        "device_type": "server",
+        "total_devices": 5,
+        "online_count": 4,
+        "offline_count": 1
+      },
+      {
+        "device_type": "switch",
+        "total_devices": 6,
+        "online_count": 5,
+        "offline_count": 1
+      }
+    ],
+    "counts_by_status": [
+      {
+        "status": "online",
+        "device_count": 12
+      },
+      {
+        "status": "offline",
+        "device_count": 5
+      }
+    ],
+    "total_alerts": 5,
+    "alert_counts_by_device": [
+      {
+        "device_id": "DEMO-RTR-01",
+        "device_name": "Cisco-Core-Router-01",
+        "alert_count": 2
+      },
+      {
+        "device_id": "DEMO-RTR-02",
+        "device_name": "Branch-Router-02",
+        "alert_count": 1
+      },
+      {
+        "device_id": "DEMO-RTR-03",
+        "device_name": "Office-Router-03",
+        "alert_count": 1
+      },
+      {
+        "device_id": "DEMO-RTR-04",
+        "device_name": "Edge-Router-04",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-RTR-05",
+        "device_name": "Lab-Router-05",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SRV-01",
+        "device_name": "App-Server-01",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SRV-02",
+        "device_name": "Database-Server-02",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SRV-03",
+        "device_name": "Backup-Server-03",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SRV-04",
+        "device_name": "File-Server-04",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SRV-05",
+        "device_name": "Monitoring-Server-05",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SW-01",
+        "device_name": "Cisco-Edge-Switch-01",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SW-02",
+        "device_name": "Floor-Switch-02",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SW-03",
+        "device_name": "Branch-Switch-03",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SW-04",
+        "device_name": "Lab-Switch-04",
+        "alert_count": 0
+      },
+      {
+        "device_id": "DEMO-SW-05",
+        "device_name": "Access-Switch-05",
+        "alert_count": 0
+      },
+      {
+        "device_id": "RTR-101",
+        "device_name": "Branch Router",
+        "alert_count": 1
+      },
+      {
+        "device_id": "SW-102",
+        "device_name": "Floor Switch",
+        "alert_count": 0
+      }
+    ],
+    "repeated_alert_devices": [
+      {
+        "device_id": "DEMO-RTR-01",
+        "device_name": "Cisco-Core-Router-01",
+        "alert_count": 2
+      }
+    ],
+    "latest_alerts": [
+      {
+        "id": 5,
+        "device_id": "DEMO-RTR-03",
+        "device_name": "Office-Router-03",
+        "message": "[NetPulse demo 7 #4] Service endpoint unavailable",
+        "created_at": "2026-12-04T06:43:29.742280Z"
+      },
+      {
+        "id": 1,
+        "device_id": "RTR-101",
+        "device_name": "Branch Router",
+        "message": "Device 'RTR-101' went offline",
+        "created_at": "2026-12-04T06:43:21.822670Z"
+      },
+      {
+        "id": 4,
+        "device_id": "DEMO-RTR-02",
+        "device_name": "Branch-Router-02",
+        "message": "[NetPulse demo 7 #3] Network connection interrupted",
+        "created_at": "2026-12-04T06:42:29.742280Z"
+      },
+      {
+        "id": 3,
+        "device_id": "DEMO-RTR-01",
+        "device_name": "Cisco-Core-Router-01",
+        "message": "[NetPulse demo 7 #2] Repeated missed heartbeat",
+        "created_at": "2026-12-04T06:41:29.742280Z"
+      },
+      {
+        "id": 2,
+        "device_id": "DEMO-RTR-01",
+        "device_name": "Cisco-Core-Router-01",
+        "message": "[NetPulse demo 7 #1] Missed heartbeat",
+        "created_at": "2026-12-04T06:40:29.742280Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "total_devices": 2,
+  "online_count": 1,
+  "offline_count": 1,
+  "device_types": [
+    "router",
+    "switch"
+  ]
+}

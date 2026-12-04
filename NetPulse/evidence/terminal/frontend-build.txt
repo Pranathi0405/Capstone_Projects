@@ -1,0 +1,14 @@
+
+> netpulse-frontend@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 21 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.44 kB │ gzip:  0.28 kB
+dist/assets/index-DyK3Nnur.css   12.41 kB │ gzip:  3.62 kB
+dist/assets/index-dW1PrJr0.js   237.79 kB │ gzip: 73.39 kB
+
+✓ built in 499ms

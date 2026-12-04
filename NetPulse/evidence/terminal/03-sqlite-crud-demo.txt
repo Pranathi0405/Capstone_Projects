@@ -1,0 +1,5 @@
+$ python -m examples.sqlite_crud_demo
+Create: added DEMO-001
+Read: found Demo Router
+Update: set DEMO-001 offline
+Delete: removed DEMO-001 with session.delete()

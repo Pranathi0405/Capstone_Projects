@@ -1,0 +1,54 @@
+Live API workflow against NetPulse running in VS Code on port 8000
+
+GET /health -> HTTP 200
+{"status": "ok"}
+GET /docs -> HTTP 200
+GET /openapi.json -> HTTP 200
+GET /devices -> HTTP 200
+[]
+GET /alerts -> HTTP 200
+[]
+POST /devices -> HTTP 201
+{"device_id": "RTR-101", "name": "Branch Router", "device_type": "router", "ip_address": "192.168.10.1", "status": "online"}
+POST /devices -> HTTP 201
+{"device_id": "SW-102", "name": "Floor Switch", "device_type": "switch", "ip_address": "192.168.10.2", "status": "online"}
+GET /devices -> HTTP 200
+[{"device_id": "RTR-101", "name": "Branch Router", "device_type": "router", "ip_address": "192.168.10.1", "status": "online"}, {"device_id": "SW-102", "name": "Floor Switch", "device_type": "switch", "ip_address": "192.168.10.2", "status": "online"}]
+GET /devices/RTR-101 -> HTTP 200
+{"device_id": "RTR-101", "name": "Branch Router", "device_type": "router", "ip_address": "192.168.10.1", "status": "online"}
+GET /devices/summary -> HTTP 200
+{"total_devices": 2, "online_count": 2, "offline_count": 0, "device_types": ["router", "switch"]}
+PATCH /devices/RTR-101/status -> HTTP 200
+{"device_id": "RTR-101", "name": "Branch Router", "device_type": "router", "ip_address": "192.168.10.1", "status": "offline"}
+GET /devices/summary -> HTTP 200
+{"total_devices": 2, "online_count": 1, "offline_count": 1, "device_types": ["router", "switch"]}
+GET /alerts -> HTTP 200
+[{"device_id": "RTR-101", "message": "Device 'RTR-101' went offline", "created_at": "2026-12-03T09:13:04.459389Z"}]
+PATCH /devices/RTR-101/status -> HTTP 200
+{"device_id": "RTR-101", "name": "Branch Router", "device_type": "router", "ip_address": "192.168.10.1", "status": "offline"}
+GET /alerts -> HTTP 200
+[{"device_id": "RTR-101", "message": "Device 'RTR-101' went offline", "created_at": "2026-12-03T09:13:04.459389Z"}]
+GET /devices/RTR-101/probe -> HTTP 200
+{"device_id": "RTR-101", "reachable": true, "simulated": true}
+GET /devices/RTR-101 -> HTTP 200
+{"device_id": "RTR-101", "name": "Branch Router", "device_type": "router", "ip_address": "192.168.10.1", "status": "offline"}
+GET /alerts -> HTTP 200
+[{"device_id": "RTR-101", "message": "Device 'RTR-101' went offline", "created_at": "2026-12-03T09:13:04.459389Z"}]
+POST /devices -> HTTP 409
+{"detail": "Device 'RTR-101' already exists"}
+GET /devices/UNKNOWN -> HTTP 404
+{"detail": "Device 'UNKNOWN' was not found"}
+GET /devices/UNKNOWN/probe -> HTTP 404
+{"detail": "Device 'UNKNOWN' was not found"}
+PATCH /devices/RTR-101/status -> HTTP 422
+{"detail": [{"type": "enum", "loc": ["body", "status"], "msg": "Input should be 'online' or 'offline'", "input": "invalid", "ctx": {"expected": "'online' or 'offline'"}}]}
+All API walkthrough checks passed.
+
+Restart verification on a separate local Uvicorn instance
+
+Restarting the local API
+GET /devices -> HTTP 200
+[]
+GET /alerts -> HTTP 200
+[]
+All API walkthrough checks passed.

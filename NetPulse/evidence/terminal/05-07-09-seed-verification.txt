@@ -1,0 +1,39 @@
+Isolated SQLite database with two fixture devices and one real status-transition alert.
+No local user database or stored credentials were used.
+Actual subprocess output. The temporary directory prefix is anonymized.
+
+$ python -m scripts.seed_users
+Demo users inserted: 2. Already present: 0.
+
+$ python -m scripts.seed_users
+Demo users inserted: 0. Already present: 2.
+
+$ python -m scripts.seed_devices
+Devices inserted: 15, skipped: 0
+
+$ python -m scripts.seed_devices
+Devices inserted: 0, skipped: 15
+
+$ python -m scripts.seed_alerts
+Backup saved to [isolated temporary workspace]/terminal-evidence.before-demo-alerts-20261204T064252237511Z.sqlite3
+Demo alerts inserted: 4, skipped: 0, new IDs: [2, 3, 4, 5]
+
+$ python -m scripts.seed_alerts
+Backup saved to [isolated temporary workspace]/terminal-evidence.before-demo-alerts-20261204T064253487848Z.sqlite3
+Demo alerts inserted: 0, skipped: 4, new IDs: []
+
+$ python -m scripts.seed_alerts --cleanup
+Backup saved to [isolated temporary workspace]/terminal-evidence.before-demo-alerts-20261204T064257268841Z.sqlite3
+Demo alerts removed: 4
+
+$ python -m scripts.seed_alerts --cleanup
+Backup saved to [isolated temporary workspace]/terminal-evidence.before-demo-alerts-20261204T064258458487Z.sqlite3
+Demo alerts removed: 0
+
+PRAGMA integrity_check: ok for the evidence database and both seed backups.
+Analytics read left the database unchanged.
+Before alert seed: 17 devices, 1 original alert, 2 users.
+After alert seed: 17 devices (12 online, 5 offline), 5 total alerts (4 demo), 2 users.
+After cleanup: 17 devices, 1 original alert, 0 demo alerts, 2 users.
+Users: admin (admin, active), viewer (viewer, active).
+Backups and SQLite files were confined to the temporary run and excluded from submission.

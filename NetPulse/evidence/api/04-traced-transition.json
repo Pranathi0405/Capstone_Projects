@@ -1,0 +1,50 @@
+{
+  "first_offline_update": {
+    "status": 200,
+    "headers": {
+      "X-Request-ID": "lab-trace-401",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "device_id": "RTR-101",
+      "name": "Branch Router",
+      "device_type": "router",
+      "ip_address": "192.168.10.1",
+      "status": "offline"
+    }
+  },
+  "repeated_update": {
+    "status": 200,
+    "headers": {
+      "X-Request-ID": "lab-trace-repeat",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "device_id": "RTR-101",
+      "name": "Branch Router",
+      "device_type": "router",
+      "ip_address": "192.168.10.1",
+      "status": "offline"
+    }
+  },
+  "alerts_after_both_updates": {
+    "status": 200,
+    "headers": {
+      "X-Request-ID": "0152d6de161d41319db0dca1ae9da45d",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": [
+      {
+        "device_id": "RTR-101",
+        "message": "Device 'RTR-101' went offline",
+        "created_at": "2026-12-04T06:43:21.822670"
+      }
+    ]
+  }
+}

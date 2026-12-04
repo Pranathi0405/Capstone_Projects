@@ -46,6 +46,8 @@ The device script loads the 15 specified inventory rows and skips matching demo 
 
 ## API and permissions
 
+FastAPI generates `/openapi.json` from the route declarations and Pydantic models. Swagger UI at `/docs` reads that schema to display the available operations, parameters, and documented responses.
+
 | Operation | Public | Viewer | Admin |
 | --- | --- | --- | --- |
 | `GET /health`, `GET /docs`, `GET /openapi.json`, `POST /auth/login` | Yes | Yes | Yes |
@@ -93,7 +95,7 @@ Logging omits bodies, credentials, and query strings. The processor masks exact 
 | 7 | SQLite analytics with grouped counts, alert joins, repeated alerts, latest alerts, and a repeatable demo seed. |
 | 9 | Argon2 hashing, expiring JWTs, role checks, demo users, and the protected dashboard. |
 
-The routes handle HTTP validation and response codes, the service owns business rules, and the repository handles SQL. The storage layer evolved from in-memory to SQLite. The consolidated app uses the SQLite implementation behind the `DeviceRepository` protocol. The dependency commits successful transactions, rolls back failures, and closes the session. Conditional writes keep duplicate registrations and simultaneous offline requests consistent.
+The routes handle HTTP validation and response codes, the service owns business rules, and the repository handles SQL. When a device moves from online to offline, the service creates an alert and asks the repository to save it. Hands-ons 1 and 2 kept devices and alerts in process memory, so restarting Uvicorn cleared them. Starting in Hands-on 3, the application uses a SQLite implementation of the `DeviceRepository` protocol and keeps records across restarts. The dependency commits successful transactions, rolls back failures, and closes the session. Conditional writes keep duplicate registrations and simultaneous offline requests consistent.
 
 Uvicorn runs FastAPI as an ASGI application. ASGI supports async I/O such as the simulated probe. The probe moves the synchronous SQLAlchemy lookup to a worker thread to avoid blocking the event loop. WSGI uses a synchronous request/response interface.
 
@@ -113,3 +115,5 @@ npm run build
 Tests use temporary SQLite databases. The async example compares three sequential probes with three concurrent probes. The CRUD example demonstrates deletion in its own temporary SQLite file. The live application has no public delete route.
 
 For the dashboard walkthrough, sign in as the Admin, add a fresh device and change its status. Check that search, status and type filters work together, and that Clear Filters restores the inventory. Sign out and sign in as the Viewer to verify the read-only dashboard. Refresh to verify that in-memory authentication requires a fresh login. See [Security assessment](SECURITY_ASSESSMENT.md) for the controls and deployment limits.
+
+The [submission evidence](evidence/README.md) maps screenshots and verification results to each hands-on.

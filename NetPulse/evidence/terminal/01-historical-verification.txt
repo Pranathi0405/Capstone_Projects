@@ -1,0 +1,42 @@
+Hands-on 1 historical Git checkpoint
+Commit 0e7ffbd4f3fcdcf2b5c84f2e1bdaa43eedec46bd
+
+Git archive extracted to a temporary directory for verification.
+
+$ python -m pytest -q -p no:cacheprovider
+......                                                                           [100%]
+6 passed in 0.08s
+
+FastAPI TestClient responses from the first Python process
+{
+  "openapi_operations": 6,
+  "devices": [
+    {
+      "device_id": "MEM-RTR-01",
+      "name": "Historical test router",
+      "device_type": "router",
+      "ip_address": "192.0.2.10",
+      "status": "offline"
+    },
+    {
+      "device_id": "MEM-SW-01",
+      "name": "Historical test switch",
+      "device_type": "switch",
+      "ip_address": "192.0.2.20",
+      "status": "online"
+    }
+  ],
+  "alerts_after_two_offline_updates": [
+    {
+      "device_id": "MEM-RTR-01",
+      "message": "Device MEM-RTR-01 went offline.",
+      "timestamp": "2026-12-04T06:42:19.447991Z"
+    }
+  ]
+}
+
+FastAPI TestClient responses after starting a fresh Python process
+{
+  "devices": [],
+  "alerts": []
+}

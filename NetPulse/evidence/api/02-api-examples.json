@@ -1,0 +1,40 @@
+{
+  "probe": {
+    "status": 200,
+    "headers": {
+      "X-Request-ID": "0608a849d4bb4aef80aada02bff04f2f",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "device_id": "RTR-101",
+      "reachable": true,
+      "simulated": true
+    }
+  },
+  "duplicate_device": {
+    "status": 409,
+    "headers": {
+      "X-Request-ID": "53f49a8ef45341dea7dfc676b19acc58",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "detail": "Device 'RTR-101' already exists"
+    }
+  },
+  "unknown_device": {
+    "status": 404,
+    "headers": {
+      "X-Request-ID": "b235b756e8604863a94f4bd899acaa29",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "detail": "Device 'UNKNOWN-LAB' was not found"
+    }
+  }
+}

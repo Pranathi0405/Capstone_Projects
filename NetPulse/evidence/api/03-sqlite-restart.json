@@ -1,0 +1,65 @@
+{
+  "before_pid": 61932,
+  "after_pid": 61944,
+  "results_after_restart": {
+    "/devices": {
+      "status": 200,
+      "headers": {
+        "X-Request-ID": "44f755c6f2544a8397ec5c12840812cd",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "body": [
+        {
+          "device_id": "RTR-101",
+          "name": "Branch Router",
+          "device_type": "router",
+          "ip_address": "192.168.10.1",
+          "status": "offline"
+        },
+        {
+          "device_id": "SW-102",
+          "name": "Floor Switch",
+          "device_type": "switch",
+          "ip_address": "192.168.10.2",
+          "status": "online"
+        }
+      ]
+    },
+    "/devices/summary": {
+      "status": 200,
+      "headers": {
+        "X-Request-ID": "fd66707c2373424ebdc08d6ff2a26cb8",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "body": {
+        "total_devices": 2,
+        "online_count": 1,
+        "offline_count": 1,
+        "device_types": [
+          "router",
+          "switch"
+        ]
+      }
+    },
+    "/alerts": {
+      "status": 200,
+      "headers": {
+        "X-Request-ID": "51f4a5910b8741c287e24318dbeb649a",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "strict-origin-when-cross-origin"
+      },
+      "body": [
+        {
+          "device_id": "RTR-101",
+          "message": "Device 'RTR-101' went offline",
+          "created_at": "2026-12-04T06:43:21.822670"
+        }
+      ]
+    }
+  }
+}

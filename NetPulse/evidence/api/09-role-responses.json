@@ -1,0 +1,72 @@
+{
+  "missing_bearer": {
+    "status": 401,
+    "headers": {
+      "X-Request-ID": "8d57d799a056436da28309255e107f05",
+      "WWW-Authenticate": "Bearer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "detail": "Invalid credentials"
+    }
+  },
+  "invalid_bearer": {
+    "status": 401,
+    "headers": {
+      "X-Request-ID": "8bb774d5b7424a5d8e559e8e0e8c3296",
+      "WWW-Authenticate": "Bearer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "detail": "Invalid credentials"
+    }
+  },
+  "roles": {
+    "admin": "admin",
+    "viewer": "viewer"
+  },
+  "viewer_register": {
+    "status": 403,
+    "headers": {
+      "X-Request-ID": "fedefa0aa15c4b6e944e35b8ac74fda6",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "detail": "Administrator permissions required"
+    }
+  },
+  "admin_register": {
+    "status": 201,
+    "headers": {
+      "X-Request-ID": "e820d42706d54a3bb3d9250aadab70d4",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "device_id": "RTR-101",
+      "name": "Branch Router",
+      "device_type": "router",
+      "ip_address": "192.168.10.1",
+      "status": "online"
+    }
+  },
+  "viewer_update": {
+    "status": 403,
+    "headers": {
+      "X-Request-ID": "787173048aa2438f885d5f69759de9db",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    },
+    "body": {
+      "detail": "Administrator permissions required"
+    }
+  }
+}

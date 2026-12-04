@@ -1,0 +1,62 @@
+Hands-on 2 historical Git checkpoint
+Commit e7fb15b4f31fda8d42164013798f263365e05b99
+
+Git archive extracted to a temporary directory for verification.
+
+$ python -m pytest -q -p no:cacheprovider
+......                                                                           [100%]
+6 passed in 0.26s
+
+FastAPI TestClient responses from the first Python process
+{
+  "openapi_operations": 8,
+  "devices": [
+    {
+      "device_id": "MEM-RTR-01",
+      "name": "Historical test router",
+      "device_type": "router",
+      "ip_address": "192.0.2.10",
+      "status": "offline"
+    },
+    {
+      "device_id": "MEM-SW-01",
+      "name": "Historical test switch",
+      "device_type": "switch",
+      "ip_address": "192.0.2.20",
+      "status": "online"
+    }
+  ],
+  "alerts_after_two_offline_updates": [
+    {
+      "device_id": "MEM-RTR-01",
+      "message": "Device 'MEM-RTR-01' went offline",
+      "created_at": "2026-12-04T06:42:21.066289Z"
+    }
+  ],
+  "summary": {
+    "total_devices": 2,
+    "online_count": 1,
+    "offline_count": 1,
+    "device_types": [
+      "router",
+      "switch"
+    ]
+  },
+  "simulated_probe": {
+    "device_id": "MEM-RTR-01",
+    "reachable": true,
+    "simulated": true
+  }
+}
+
+FastAPI TestClient responses after starting a fresh Python process
+{
+  "devices": [],
+  "alerts": []
+}
+
+$ python -m examples.async_probe_demo
+Sequential results: [{'device_id': 'RTR-101', 'reachable': True, 'simulated': True}, {'device_id': 'SW-102', 'reachable': True, 'simulated': True}, {'device_id': 'FW-103', 'reachable': True, 'simulated': True}]
+Sequential elapsed: 0.604 seconds
+Concurrent results: [{'device_id': 'RTR-101', 'reachable': True, 'simulated': True}, {'device_id': 'SW-102', 'reachable': True, 'simulated': True}, {'device_id': 'FW-103', 'reachable': True, 'simulated': True}]
+Concurrent elapsed: 0.202 seconds
