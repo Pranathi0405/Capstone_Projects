@@ -1,41 +1,79 @@
-from app.events import create_offline_alert
-from app.models import AlertResponse, DeviceCreate, DeviceResponse, DeviceStatus
-from app.repositories.device_repository import InMemoryDeviceRepository
+from datetime import datetime, timezone
 
+import structlog
 
-class DeviceAlreadyExistsError(Exception):
-    """The device ID is already registered."""
+from app.exceptions import DeviceNotFoundError
+from app.logging_config import safe_device_id
+from app.models.device import Alert, Device, DeviceStatus
+from app.repositories.contracts import DeviceRepository
 
-
-class DeviceNotFoundError(Exception):
-    """The device ID is unknown."""
+log = structlog.get_logger(__name__)
 
 
 class DeviceService:
-    def __init__(self, repository: InMemoryDeviceRepository) -> None:
-        self._repository = repository
+    def __init__(self, repository: DeviceRepository) -> None:
+        self.repository = repository
 
-    def register(self, device: DeviceCreate) -> DeviceResponse:
-        if self._repository.get_device(device.device_id) is not None:
-            raise DeviceAlreadyExistsError(f"Device '{device.device_id}' already exists.")
+    def register_device(self, device: Device) -> Device:
+        registered = self.repository.add_device(device)
+        log.info("device_registered", device_id=safe_device_id(registered.device_id))
+        return registered
 
-        return self._repository.add_device(DeviceResponse(**device.model_dump()))
+    def list_devices(
+        self,
+        *,
+        status: DeviceStatus | None = None,
+        device_type: str | None = None,
+        search: str | None = None,
+        limit: int | None = None,
+        offset: int | None = None,
+    ) -> list[Device]:
+        return self.repository.list_devices(
+            status=status,
+            device_type=device_type,
+            search=search,
+            limit=limit,
+            offset=offset,
+        )
 
-    def list(self) -> list[DeviceResponse]:
-        return self._repository.list_devices()
-
-    def get(self, device_id: str) -> DeviceResponse:
-        device = self._repository.get_device(device_id)
+    def get_device(self, device_id: str) -> Device:
+        device = self.repository.get_device(device_id)
         if device is None:
-            raise DeviceNotFoundError(f"Device '{device_id}' was not found.")
+            raise DeviceNotFoundError(device_id)
         return device
 
-    def update_status(self, device_id: str, status: DeviceStatus) -> DeviceResponse:
-        device = self.get(device_id)
-        updated_device = self._repository.update_status(device_id, status)
-        if device.status == "online" and updated_device.status == "offline":
-            create_offline_alert(self._repository, device_id)
-        return updated_device
+    def update_status(self, device_id: str, status: DeviceStatus) -> Device:
+        transition = self.repository.update_device_status(device_id, status)
+        if transition is None:
+            raise DeviceNotFoundError(device_id)
+        updated, previous_status = transition
+        if previous_status != updated.status:
+            log.info(
+                "device_status_changed",
+                device_id=safe_device_id(device_id),
+                previous_status=previous_status.value,
+                status=updated.status.value,
+            )
+        if previous_status == DeviceStatus.ONLINE and updated.status == DeviceStatus.OFFLINE:
+            self.repository.add_alert(
+                Alert(
+                    device_id=device_id,
+                    message=f"Device '{device_id}' went offline",
+                    created_at=datetime.now(timezone.utc),
+                )
+            )
+            log.info("offline_alert_created", device_id=safe_device_id(device_id))
+        return updated
 
-    def list_alerts(self) -> list[AlertResponse]:
-        return self._repository.list_alerts()
+    def list_alerts(self) -> list[Alert]:
+        return self.repository.list_alerts()
+
+    def get_device_summary(self) -> dict[str, int | list[str]]:
+        devices = self.repository.list_devices()
+        statuses = [device.status for device in devices]
+        return {
+            "total_devices": len(devices),
+            "online_count": statuses.count(DeviceStatus.ONLINE),
+            "offline_count": statuses.count(DeviceStatus.OFFLINE),
+            "device_types": sorted({device.device_type for device in devices}),
+        }
